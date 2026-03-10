@@ -1,0 +1,7 @@
+__pycache__
+.env
+wandb/
+output_*
+pupper_policies_*
+*.log
+.pupper_venv/

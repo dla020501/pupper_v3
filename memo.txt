@@ -1,0 +1,26 @@
+# lib 수정한 코드
+pupperv3_mjx/utils.py
+pupperv3_mjx/domain_randomization.py
+
+policy_comfy-dust-13_max_reward_18.26.json와 같은 파일 명이 추론용 policy 파일임
+
+fox glove studio 열기
+ssh -L 8765:localhost:8765 pi@pupper2.local
+
+실험1
+3억 steps -> 불안정
+
+실험2
+10억 steps -> 아주 약간 개선, 앞으로 걷는거 불안정
+
+실험3
+10억 steps + 초기 pose 랜덤화 -> 효과 없음
+
+실험4
+reward 스케일 조정 -> 
+reward_config.rewards.scales.tracking_ang_vel = 0.8 * 10
+reward_config.rewards.scales.ang_vel_xy = -0.002 * 10
+reward_config.rewards.scales.torques = -0.025 * 0.1
+reward_config.rewards.scales.action_rate = -0.1 * 0.1
+reward_config.rewards.scales.termination = -100.0 * 10
+reward_config.rewards.scales.foot_slip = -0.2 * 10
